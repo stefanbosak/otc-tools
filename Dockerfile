@@ -505,15 +505,6 @@ RUN mkdir -p "/usr/local/bin/" && \
     && update-alternatives --set pager /usr/bin/less \
     && sed -i 's/ID=.*/ID=debian/' /etc/os-release
 
-# install DiD (Docker in Docker)
-# - DinD via QEMU on ARM64 is not supported
-#   (ARM64 requires ARM64 kernel from host system which is not present on AMD64 host)
-RUN curl -fsSL https://test.docker.com | sh; \
-    getent group docker >/dev/null 2>&1 || groupadd --system docker; \
-    if getent group docker > /dev/null 2>&1; then \
-      usermod -aG docker "${CONTAINER_USER}"; \
-    fi
-
 # copy tools from aggregator
 COPY --from=otc-tools-binaries-aggregator / /
 
@@ -567,6 +558,15 @@ RUN if getent group "${CONTAINER_GROUP_ID}" > /dev/null; then \
     echo "complete -C terraform terraform" > "/usr/share/bash-completion/completions/terraform" && \
     echo "complete -C terragrunt terragrunt" > "/usr/share/bash-completion/completions/terragrunt" && \
     activate-global-python-argcomplete
+
+# install DiD (Docker in Docker)
+# - DinD via QEMU on ARM64 is not supported
+#   (ARM64 requires ARM64 kernel from host system which is not present on AMD64 host)
+RUN curl -fsSL https://test.docker.com | sh; \
+    getent group docker >/dev/null 2>&1 || groupadd --system docker; \
+    if getent group docker > /dev/null 2>&1; then \
+      usermod -aG docker "${CONTAINER_USER}"; \
+    fi
 
 # copy OpenTelekomCloud helper scripts into user profile inside container image
 COPY ./scripts "${WORKSPACE_ROOT_DIR}/scripts"
