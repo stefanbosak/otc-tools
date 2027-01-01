@@ -27,11 +27,11 @@
 | **OpenTofu** | [`1.13.14`](https://github.com/opentofu/opentofu/releases/tag/v1.13.14) |
 | **OTC CLI** | [`v0.0.9`](https://github.com/ysoftdevs/otc-cli/releases/tag/v0.0.9) |
 | **Sofka** | [`v0.44.1`](https://github.com/nklmilojevic/sofka/releases/tag/v0.44.1) |
-| **SwarmCLI** | [`v2.7.0`](https://github.com/Eldara-Tech/swarmcli/releases/tag/v2.7.0) |
+| **SwarmCLI** | [`v2.8.0-rc1`](https://github.com/Eldara-Tech/swarmcli/releases/tag/v2.8.0-rc1) |
 | **Terraform** | [`1.17.3`](https://github.com/hashicorp/terraform/releases/tag/v1.17.3) |
 | **Terragrunt** | [`v1.3.0-rc1`](https://github.com/gruntwork-io/terragrunt/releases/tag/v1.3.0-rc1) |
 
-> 🔄 Last updated: 2026-12-29T06:39:53Z · [Build #267](https://github.com/stefanbosak/otc-tools/actions/runs/52466479232)
+> 🔄 Last updated: 2026-12-30T22:26:33Z · [Build #268](https://github.com/stefanbosak/otc-tools/actions/runs/53118099903)
 <!-- VERSION_INFO_END -->
 
 ---
